@@ -1,0 +1,79 @@
+<app-header></app-header>
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>ChudaMani Dental Clinic</h2>
+
+    <!-- UPDATED NAVIGATION -->
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/appoinment" routerLinkActive="active">Appointments</a>
+      <a routerLink="/patients" routerLinkActive="active">Patients</a>
+      <a routerLink="/doctors" routerLinkActive="active">Doctors</a>
+      <a routerLink="/billing" routerLinkActive="active">Billing</a>
+      <a routerLink="/reports" routerLinkActive="active">Reports</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <h1>Dental Clinic Dashboard</h1>
+      <span>Admin</span>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Appointments</h3>
+        <p>18 Today</p>
+      </div>
+      <div class="card">
+        <h3>Patients</h3>
+        <p>1,245</p>
+      </div>
+      <div class="card">
+        <h3>Doctors</h3>
+        <p>8</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>$12,450</p>
+      </div>
+    </section>
+
+    <!-- Clinic Info -->
+    <section class="panel">
+      <h2>Clinic Information</h2>
+      <div class="info-grid">
+        <div><strong>Name:</strong> ChudaMani Dental Clinic</div>
+        <div><strong>Contact:</strong> 8808382468</div>
+        <div><strong>Email:</strong> ChudamaniDental@gmail.com</div>
+        <div><strong>Working Hours:</strong> 9 AM – 7 PM</div>
+        <div><strong>Address:</strong>Baijnath Complex,Jal nigam Road Rauza Ghazipur</div>
+      </div>
+    </section>
+
+    <!-- Doctors Table -->
+    <section class="panel">
+      <h2>Doctors</h2>
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Specialization</th>
+          <th>Experience</th>
+        </tr>
+        <tr>
+          <td>Dr. Amlendu Dwivedi</td>
+          <td>Orthodontist</td>
+          <td>10 Years</td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+  
+</div>

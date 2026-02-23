@@ -1,0 +1,54 @@
+<app-header></app-header>
+<div class="patients-page">
+    <h1>Patients</h1>
+
+    <!-- Patient Form -->
+    <form class="patient-form" (ngSubmit)="addPatient()">
+
+        <input type="text" placeholder="Patient Name *" [(ngModel)]="model.name" name="name" />
+
+        <input type="number" placeholder="Age *" [(ngModel)]="model.age" name="age" />
+
+        <select [(ngModel)]="model.gender" name="gender">
+            <option value="">Select Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input type="text" placeholder="Contact Number" [(ngModel)]="model.contact" name="contact" />
+
+        <button type="submit">Add Patient</button>
+    </form>
+
+    <p class="error">{{ error }}</p>
+
+    <!-- Patients Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Contact</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let p of patients; let i = index">
+                <td>{{ p.name }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.contact }}</td>
+                <td>
+                    <button class="delete" (click)="deletePatient(i)">Delete</button>
+                </td>
+            </tr>
+
+            <tr *ngIf="patients.length === 0">
+                <td colspan="5" class="empty">No patients added</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

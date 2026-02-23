@@ -1,0 +1,139 @@
+/* Page Background */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f9;
+}
+
+/* Main Container */
+.patients-page {
+  padding: 30px;
+}
+
+/* Title */
+.patients-page h1 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+/* Card Panel */
+.patients-page {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Layout */
+.patient-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+/* Inputs */
+.patient-form input,
+.patient-form select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5f5;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+/* Input Focus Effect */
+.patient-form input:focus,
+.patient-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Add Button */
+.patient-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* Button Hover */
+.patient-form button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Error Message */
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-left: 5px;
+  margin-bottom: 10px;
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Table Header */
+th {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* Table Rows */
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+/* Zebra Rows */
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Row Hover */
+tbody tr:hover {
+  background: #e0f2fe;
+  transition: 0.2s;
+}
+
+/* Delete Button */
+button.delete {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+/* Delete Hover */
+button.delete:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* Empty Row */
+.empty {
+  text-align: center;
+  color: #64748b;
+  padding: 15px;
+}

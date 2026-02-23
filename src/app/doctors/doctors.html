@@ -1,0 +1,42 @@
+<app-header></app-header>
+<div class="doctor-page">
+  <h1>Doctors</h1>
+
+  <!-- Add Doctor Form -->
+  <form class="doctor-form" (ngSubmit)="addDoctor()">
+    <input type="text" placeholder="Doctor Name" [(ngModel)]="model.name" name="name" />
+
+    <input type="text" placeholder="Specialization" [(ngModel)]="model.specialization" name="specialization" />
+
+    <input type="number" placeholder="Experience (Years)" [(ngModel)]="model.experience" name="experience" />
+
+    <button type="submit">Add Doctor</button>
+  </form>
+
+  <!-- Doctors Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Experience</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of doctors; let i = index">
+        <td>{{ d.name }}</td>
+        <td>{{ d.specialization }}</td>
+        <td>{{ d.experience }} years</td>
+        <td>
+          <button class="delete" (click)="deleteDoctor(i)">Delete</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="doctors.length === 0">
+        <td colspan="4" class="empty">No doctors added</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

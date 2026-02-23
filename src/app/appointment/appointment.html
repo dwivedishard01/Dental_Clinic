@@ -1,0 +1,33 @@
+<app-header></app-header>
+<h1>Appointments</h1>
+
+
+<form (ngSubmit)="addAppointment()" class="form">
+  <input type="text" placeholder="Patient Name" [(ngModel)]="model.patient" name="patient" />
+
+  <select [(ngModel)]="model.doctor" name="doctor">
+    <option value="">Select Doctor</option>
+    <option>Dr. Amlendu Dwivedi</option>
+  </select>
+
+  <input type="date" [(ngModel)]="model.date" name="date" />
+  <input type="time" [(ngModel)]="model.time" name="time" />
+
+  <button type="submit">Add Appointment</button>
+</form>
+
+<table>
+  <tr>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Time</th>
+  </tr>
+
+  <tr *ngFor="let a of appointments">
+    <td>{{ a.patient }}</td>
+    <td>{{ a.doctor }}</td>
+    <td>{{ a.date }}</td>
+    <td>{{ a.time }}</td>
+  </tr>
+</table>
