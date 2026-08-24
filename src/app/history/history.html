@@ -1,0 +1,76 @@
+<section class="history-page">
+  <header class="history-header">
+    <div>
+      <h1>Patient Visit History</h1>
+      <p>Track every patient visit, doctor seen, and reason for the appointment.</p>
+    </div>
+    <div class="history-stats">
+      <div>
+        <span>Total Visits</span>
+        <strong>{{ historyRecords.length }}</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="history-form panel">
+    <div class="panel-title">
+      <h2>Add Visit Record</h2>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Patient Name
+        <input type="text" [(ngModel)]="model.patient" placeholder="Patient name" />
+      </label>
+      <label>
+        Visit Date
+        <input type="date" [(ngModel)]="model.visitedOn" />
+      </label>
+      <label>
+        Doctor
+        <input type="text" [(ngModel)]="model.doctor" placeholder="Doctor name" />
+      </label>
+      <label class="full-width">
+        Purpose
+        <input type="text" [(ngModel)]="model.purpose" placeholder="Reason for visit" />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" (click)="addRecord()">Save Visit</button>
+      <span class="error" *ngIf="error">{{ error }}</span>
+    </div>
+  </section>
+
+  <section class="history-table panel">
+    <div class="panel-title">
+      <h2>Visit Records</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Visit Date</th>
+          <th>Doctor</th>
+          <th>Purpose</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of historyRecords">
+          <td>{{ record.patient }}</td>
+          <td>{{ record.visitedOn }}</td>
+          <td>{{ record.doctor }}</td>
+          <td>{{ record.purpose }}</td>
+          <td>
+            <button class="btn-danger" (click)="removeRecord(record.id)">Remove</button>
+          </td>
+        </tr>
+        <tr *ngIf="historyRecords.length === 0">
+          <td colspan="5">No visit records yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

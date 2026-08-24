@@ -1,20 +1,68 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <h2>Create Account</h2>
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <aside class="auth-left">
+      <div class="brand-pill">Dental Practice</div>
+      <h1>Welcome to ChudaMani</h1>
+      <p>Start managing appointments, patients, billing, and clinic workflow with a polished dashboard built for dental care.</p>
+      <ul class="benefits-list">
+        <li>Secure patient onboarding</li>
+        <li>Fast billing management</li>
+        <li>Responsive clinical dashboard</li>
+      </ul>
+    </aside>
 
-    <form (submit)="register()">
-      <input type="text" placeholder="Full Name" [(ngModel)]="user.name" name="name">
-      <input type="email" placeholder="Email" [(ngModel)]="user.email" name="email">
-      <input type="password" placeholder="Password" [(ngModel)]="user.password" name="password">
+    <section class="auth-card">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Create Account</span>
+          <h2>Sign up for your clinic portal</h2>
+        </div>
+      </div>
 
-      <button type="submit">Sign Up</button>
-    </form>
+      <form class="auth-form" (ngSubmit)="register()">
+        <div class="input-grid">
+          <label class="input-group">
+            <input type="text" [(ngModel)]="user.name" name="name" required placeholder=" " />
+            <span>Full Name</span>
+          </label>
 
-    <p class="error" *ngIf="error">{{ error }}</p>
+          <label class="input-group">
+            <input type="email" [(ngModel)]="user.email" name="email" required placeholder=" " />
+            <span>Email Address</span>
+          </label>
 
-    <p class="switch">
-      Already have an account?
-      <a routerLink="/">Sign In</a>
-    </p>
+          <label class="input-group">
+            <input type="password" [(ngModel)]="user.password" name="password" required placeholder=" "
+                   inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" />
+            <span>Password (6 digits)</span>
+          </label>
+
+          <label class="input-group">
+            <input type="password" [(ngModel)]="user.confirmPassword" name="confirmPassword" required placeholder=" "
+                   inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" />
+            <span>Confirm Password</span>
+          </label>
+
+          <label class="input-group full-width">
+            <input type="tel" [(ngModel)]="user.phone" name="phone" required placeholder=" " />
+            <span>Phone Number</span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="loading">
+          {{ loading ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <div class="message-row">
+        <p class="success" *ngIf="success">{{ success }}</p>
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </div>
+
+      <p class="switch">
+        Already have an account?
+        <a routerLink="/">Sign In</a>
+      </p>
+    </section>
   </div>
 </div>

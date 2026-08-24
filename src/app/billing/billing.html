@@ -1,0 +1,81 @@
+<section class="billing-page">
+  <header class="page-header">
+    <h1>Billing</h1>
+    <p>Track patient invoices and revenue in one place.</p>
+  </header>
+
+  <section class="billing-summary">
+    <div class="summary-card">
+      <h2>Total Revenue</h2>
+      <p class="summary-value">₹{{ totalRevenue.toFixed(2) }}</p>
+    </div>
+    <div class="summary-card">
+      <h2>Invoices</h2>
+      <p class="summary-value">{{ billingRecords.length }}</p>
+    </div>
+  </section>
+
+  <section class="billing-form panel">
+    <h2>New Invoice</h2>
+    <div class="form-grid">
+      <label>
+        Patient Name
+        <input type="text" [(ngModel)]="model.patient" placeholder="Patient Name" />
+      </label>
+      <label>
+        Service
+        <input type="text" [(ngModel)]="model.service" placeholder="Service Provided" name="service" />
+      </label>
+      <label>
+        Doctor
+        <select [(ngModel)]="model.doctor" name="doctor">
+          <option value="">Select Doctor</option>
+          <option *ngFor="let d of doctors" [value]="d.name">{{ d.name }}</option>
+        </select>
+      </label>
+      <label>
+        Amount
+        <input type="number" [(ngModel)]="model.amount" placeholder="Amount" />
+      </label>
+      <label>
+        Date
+        <input type="date" [(ngModel)]="model.date" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="addBillingRecord()">➕ Add Invoice</button>
+      <span class="error" *ngIf="error">{{ error }}</span>
+    </div>
+  </section>
+
+  <section class="billing-table panel">
+    <h2>Invoice History</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Service</th>
+          <th>Doctor</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of billingRecords">
+          <td>{{ record.patient }}</td>
+          <td>{{ record.service }}</td>
+          <td>{{ record.doctor || '—' }}</td>
+          <td>₹{{ record.amount.toFixed(2) }}</td>
+          <td>{{ record.date }}</td>
+          <td>
+            <button class="btn-danger" (click)="removeRecord(record.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="billingRecords.length === 0">
+          <td colspan="6">No billing records yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

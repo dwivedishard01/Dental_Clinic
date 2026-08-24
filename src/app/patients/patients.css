@@ -1,139 +1,157 @@
-/* Page Background */
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f1f5f9;
-}
-
-/* Main Container */
+/* Page Layout */
 .patients-page {
-  padding: 30px;
+  animation: fadeIn 0.4s ease-in-out;
 }
 
 /* Title */
 .patients-page h1 {
   margin-bottom: 20px;
-  color: #1e293b;
+  font-size: 26px;
+  color: #1e3a8a;
 }
 
-/* Card Panel */
-.patients-page {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-}
-
-/* Form Layout */
+/* Form Card */
 .patient-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin-bottom: 15px;
+  background: white;
   padding: 20px;
-  background: #f8fafc;
-  border-radius: 10px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 /* Inputs */
 .patient-form input,
 .patient-form select {
   padding: 10px 12px;
-  border: 1px solid #cbd5f5;
   border-radius: 8px;
-  outline: none;
-  transition: 0.3s;
+  border: 1px solid #e5e7eb;
   font-size: 14px;
+  background: #f9fafb;
+  transition: 0.2s;
 }
 
-/* Input Focus Effect */
 .patient-form input:focus,
 .patient-form select:focus {
+  outline: none;
   border-color: #2563eb;
+  background: white;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* Add Button */
+/* Button */
 .patient-form button {
-  background: #2563eb;
-  color: white;
+  justify-self: end;
+  align-self: end;
+  padding: 9px 22px;
   border: none;
-  border-radius: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00d4aa, #009e8d);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-/* Button Hover */
-.patient-form button:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 212, 170, 0.32);
 }
 
 /* Error Message */
 .error {
   color: #dc2626;
   font-size: 14px;
-  margin-left: 5px;
   margin-bottom: 10px;
 }
 
-/* Table Styling */
+/* Table Card */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 10px;
+  background: white;
+  border-radius: 14px;
   overflow: hidden;
-  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 }
 
-/* Table Header */
+/* Header */
 th {
-  background: #2563eb;
+  background: #1e3a8a;
   color: white;
   padding: 12px;
-  text-align: left;
   font-size: 14px;
+  text-align: left;
 }
 
-/* Table Rows */
+/* Cells */
 td {
   padding: 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #f1f5f9;
   font-size: 14px;
 }
 
 /* Zebra Rows */
-tbody tr:nth-child(even) {
-  background: #f8fafc;
+tr:nth-child(even) {
+  background: #f9fafb;
 }
 
-/* Row Hover */
-tbody tr:hover {
-  background: #e0f2fe;
+/* Hover */
+tr:hover {
+  background: #eef2ff;
   transition: 0.2s;
-}
-
-/* Delete Button */
-button.delete {
-  background: #dc2626;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.3s;
-}
-
-/* Delete Hover */
-button.delete:hover {
-  background: #b91c1c;
-  transform: scale(1.05);
 }
 
 /* Empty Row */
 .empty {
   text-align: center;
-  color: #64748b;
-  padding: 15px;
+  padding: 18px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Delete Button */
+button.delete {
+  padding: 5px 14px;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  border-radius: 999px;
+  background: rgba(231, 76, 60, 0.08);
+  color: #e74c3c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.delete:hover {
+  background: #e74c3c;
+  color: white;
+  border-color: #e74c3c;
+}
+
+/* ============= MOBILE ============= */
+@media (max-width: 560px) {
+  .patients-page {
+    padding: 0;
+  }
+
+  .patient-form {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .patient-form button {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

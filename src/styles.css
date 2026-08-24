@@ -1,1 +1,360 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   GLOBAL STYLES & ANIMATIONS — ChudaMani Dental Clinic
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #667eea;
+  --primary-dark: #764ba2;
+  --accent: #00d4aa;
+  --danger: #e74c3c;
+  --text-main: #1a1a2e;
+  --text-muted: #8b8fa3;
+  --surface: #ffffff;
+  --page-bg: #f0f2f7;
+  --shadow-sm: 0 2px 10px rgba(20, 24, 60, 0.06);
+  --shadow-md: 0 8px 25px rgba(20, 24, 60, 0.1);
+  --shadow-lg: 0 18px 45px rgba(20, 24, 60, 0.16);
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============= KEYFRAMES LIBRARY ============= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.85); }
+  70%  { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.35); }
+  50%      { box-shadow: 0 0 0 9px rgba(102, 126, 234, 0); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+/* ============= PAGE ENTER TRANSITION (every routed page) ============= */
+.content > * {
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 0.68, 0.35, 1) both;
+}
+
+/* ============= HEADINGS ============= */
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ============= FORM CONTROLS (global polish) ============= */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  font-family: inherit;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease,
+              background 0.25s ease, transform 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.14), var(--shadow-sm) !important;
+  transform: translateY(-2px);
+}
+
+select {
+  cursor: pointer;
+}
+
+/* ============= BUTTONS (global polish) ============= */
+button {
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+button:hover::after {
+  opacity: 1;
+  animation: shimmerSweep 0.9s ease;
+}
+
+/* ============= COMPACT BUTTON SYSTEM ============= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.btn .btn-icon {
+  font-size: 14px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn:hover .btn-icon {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 5px 14px rgba(102, 126, 234, 0.32);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 22px rgba(102, 126, 234, 0.45);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00d4aa 0%, #009e8d 100%);
+  box-shadow: 0 5px 14px rgba(0, 212, 170, 0.32);
+}
+
+.btn-success:hover {
+  box-shadow: 0 8px 22px rgba(0, 212, 170, 0.45);
+}
+
+/* Delete / danger buttons get a red focus ring */
+.btn-danger:hover,
+.delete:hover {
+  animation: softPulseDanger 1.6s ease infinite;
+}
+
+@keyframes softPulseDanger {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+  50%      { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+}
+
+/* ============= TABLES (staggered row entrance + hover) ============= */
+table tbody tr {
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+table tbody tr:nth-child(1)  { animation-delay: 0.05s; }
+table tbody tr:nth-child(2)  { animation-delay: 0.1s; }
+table tbody tr:nth-child(3)  { animation-delay: 0.15s; }
+table tbody tr:nth-child(4)  { animation-delay: 0.2s; }
+table tbody tr:nth-child(5)  { animation-delay: 0.25s; }
+table tbody tr:nth-child(6)  { animation-delay: 0.3s; }
+table tbody tr:nth-child(7)  { animation-delay: 0.35s; }
+table tbody tr:nth-child(8)  { animation-delay: 0.4s; }
+table tbody tr:nth-child(9)  { animation-delay: 0.45s; }
+table tbody tr:nth-child(n+10) { animation-delay: 0.5s; }
+
+table tbody tr {
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.07), rgba(118, 75, 162, 0.05));
+  transform: scale(1.006);
+  box-shadow: inset 4px 0 0 var(--primary);
+}
+
+table tbody td {
+  transition: color 0.2s ease;
+}
+
+/* Empty-state rows breathe gently */
+td.empty,
+tr td[colspan] {
+  animation: emptyBreath 2.4s ease-in-out infinite;
+  color: var(--text-muted);
+}
+
+@keyframes emptyBreath {
+  0%, 100% { opacity: 0.65; }
+  50%      { opacity: 1; }
+}
+
+/* ============= PANELS / CARDS ============= */
+.panel,
+.patient-form,
+.doctor-form,
+.form {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover,
+.patient-form:hover,
+.doctor-form:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ============= ERROR MESSAGES ============= */
+.error {
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============= CUSTOM SCROLLBARS ============= */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-radius: 99px;
+  border: 2px solid var(--page-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7d8ff0, #8a5fb5);
+}
+
+/* ============= SELECTION COLOR ============= */
+::selection {
+  background: rgba(102, 126, 234, 0.25);
+  color: var(--text-main);
+}
+
+/* ============= LOADING SPINNER (shared) ============= */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spinLoader 0.8s linear infinite;
+}
+
+/* ============= ACCESSIBILITY: REDUCED MOTION ============= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   MOBILE / TABLET RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Make data tables swipeable instead of breaking layout */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius);
+  }
+
+  /* Comfortable spacing on small screens */
+  h1 { font-size: 22px !important; }
+  h2 { font-size: 18px !important; }
+
+  /* Bigger touch targets for small action buttons */
+  button.delete,
+  .btn-danger {
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Swipe hint shadow on scrollable tables */
+@media (max-width: 768px) {
+  table::-webkit-scrollbar {
+    height: 5px;
+  }
+}

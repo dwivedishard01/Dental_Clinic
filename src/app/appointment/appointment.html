@@ -1,4 +1,3 @@
-<app-header></app-header>
 <h1>Appointments</h1>
 
 
@@ -7,14 +6,16 @@
 
   <select [(ngModel)]="model.doctor" name="doctor">
     <option value="">Select Doctor</option>
-    <option>Dr. Amlendu Dwivedi</option>
+    <option *ngFor="let d of doctors" [value]="d.name">{{ d.name }}</option>
   </select>
 
   <input type="date" [(ngModel)]="model.date" name="date" />
   <input type="time" [(ngModel)]="model.time" name="time" />
 
-  <button type="submit">Add Appointment</button>
+  <button type="submit">📅 Book Appointment</button>
 </form>
+
+<p class="error">{{ error }}</p>
 
 <table>
   <tr>
@@ -22,6 +23,8 @@
     <th>Doctor</th>
     <th>Date</th>
     <th>Time</th>
+    <th>Status</th>
+    <th>Action</th>
   </tr>
 
   <tr *ngFor="let a of appointments">
@@ -29,5 +32,13 @@
     <td>{{ a.doctor }}</td>
     <td>{{ a.date }}</td>
     <td>{{ a.time }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+      <button class="delete" (click)="deleteAppointment(a.id)">Cancel</button>
+    </td>
+  </tr>
+
+  <tr *ngIf="appointments.length === 0">
+    <td colspan="6" class="empty">No appointments booked</td>
   </tr>
 </table>

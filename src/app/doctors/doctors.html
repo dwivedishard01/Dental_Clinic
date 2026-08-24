@@ -1,4 +1,3 @@
-<app-header></app-header>
 <div class="doctor-page">
   <h1>Doctors</h1>
 
@@ -10,8 +9,10 @@
 
     <input type="number" placeholder="Experience (Years)" [(ngModel)]="model.experience" name="experience" />
 
-    <button type="submit">Add Doctor</button>
+    <button type="submit"><span>➕</span> Add Doctor</button>
   </form>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
 
   <!-- Doctors Table -->
   <table>
@@ -25,12 +26,12 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let d of doctors; let i = index">
+      <tr *ngFor="let d of doctors">
         <td>{{ d.name }}</td>
         <td>{{ d.specialization }}</td>
         <td>{{ d.experience }} years</td>
         <td>
-          <button class="delete" (click)="deleteDoctor(i)">Delete</button>
+          <button class="delete" (click)="deleteDoctor(d.id)">Delete</button>
         </td>
       </tr>
 

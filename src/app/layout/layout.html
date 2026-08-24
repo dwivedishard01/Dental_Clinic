@@ -1,0 +1,64 @@
+<app-header></app-header>
+
+<!-- Mobile top bar with hamburger -->
+<div class="mobile-topbar">
+  <button class="hamburger" (click)="toggleMenu()" aria-label="Menu">☰</button>
+  <span class="mobile-brand">🦷 ChudaMani</span>
+  <button class="mobile-logout" (click)="logout()">⏻</button>
+</div>
+
+<!-- Backdrop for mobile drawer -->
+<div class="backdrop" *ngIf="menuOpen()" (click)="closeMenu()"></div>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <div class="sidebar-header">
+      <div class="sidebar-icon">🦷</div>
+      <h2>ChudaMani</h2>
+      <button class="close-sidebar" (click)="closeMenu()" aria-label="Close">✕</button>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/appointment" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">📅</span>
+        <span>Appointment</span>
+      </a>
+      <a routerLink="/patients" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">👥</span>
+        <span>Patients</span>
+      </a>
+      <a routerLink="/doctors" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">👨‍⚕️</span>
+        <span>Doctors</span>
+      </a>
+      <a routerLink="/billing" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">💰</span>
+        <span>Billing</span>
+      </a>
+      <a routerLink="/history" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">📋</span>
+        <span>History</span>
+      </a>
+      <a routerLink="/reports" routerLinkActive="active" class="nav-item" (click)="closeMenu()">
+        <span class="nav-icon">📈</span>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- Page Content -->
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

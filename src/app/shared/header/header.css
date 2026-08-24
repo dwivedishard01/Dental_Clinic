@@ -7,18 +7,10 @@
   margin-bottom: 20px;
 }
 
-.back-btn {
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: 0.3s;
+/* Header is empty — hide it on mobile to save vertical space */
+@media (max-width: 768px) {
+  .app-header {
+    display: none;
+  }
 }
 
-.back-btn:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
-}

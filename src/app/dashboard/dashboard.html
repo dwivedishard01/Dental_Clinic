@@ -1,79 +1,109 @@
-<app-header></app-header>
-<div class="dashboard-layout">
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <h2>ChudaMani Dental Clinic</h2>
-
-    <!-- UPDATED NAVIGATION -->
-    <nav>
-      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/appoinment" routerLinkActive="active">Appointments</a>
-      <a routerLink="/patients" routerLinkActive="active">Patients</a>
-      <a routerLink="/doctors" routerLinkActive="active">Doctors</a>
-      <a routerLink="/billing" routerLinkActive="active">Billing</a>
-      <a routerLink="/reports" routerLinkActive="active">Reports</a>
-    </nav>
-  </aside>
-
-  <!-- Main Content -->
-  <main class="content">
-
-    <!-- Top Bar -->
-    <header class="topbar">
-      <h1>Dental Clinic Dashboard</h1>
-      <span>Admin</span>
-    </header>
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="topbar-title">
+    <h1>Dashboard</h1>
+    <p>Welcome back, {{ userName }}</p>
+  </div>
+  <div class="topbar-actions">
+    <span class="user-badge">👤 {{ userName }}</span>
+  </div>
+</header>
 
     <!-- Summary Cards -->
-    <section class="cards">
-      <div class="card">
-        <h3>Appointments</h3>
-        <p>18 Today</p>
-      </div>
-      <div class="card">
-        <h3>Patients</h3>
-        <p>1,245</p>
-      </div>
-      <div class="card">
-        <h3>Doctors</h3>
-        <p>8</p>
-      </div>
-      <div class="card">
-        <h3>Revenue</h3>
-        <p>$12,450</p>
+    <section class="cards-section">
+      <div class="card-grid">
+        <div class="card appointments-card">
+          <div class="card-icon">📅</div>
+          <div class="card-content">
+            <h3>Total Appointments</h3>
+            <p class="card-value">{{ display.totalAppointments }}</p>
+            <small>Booked in clinic</small>
+          </div>
+        </div>
+
+        <div class="card patients-card">
+          <div class="card-icon">👥</div>
+          <div class="card-content">
+            <h3>Total Patients</h3>
+            <p class="card-value">{{ display.totalPatients }}</p>
+            <small>Registered patients</small>
+          </div>
+        </div>
+
+        <div class="card doctors-card">
+          <div class="card-icon">👨‍⚕️</div>
+          <div class="card-content">
+            <h3>Doctors Available</h3>
+            <p class="card-value">{{ display.totalDoctors }}</p>
+            <small>All on duty</small>
+          </div>
+        </div>
+
+        <div class="card revenue-card">
+          <div class="card-icon">💰</div>
+          <div class="card-content">
+            <h3>Total Revenue</h3>
+            <p class="card-value">₹{{ display.totalRevenue.toLocaleString() }}</p>
+            <small>From all invoices</small>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Clinic Info -->
-    <section class="panel">
-      <h2>Clinic Information</h2>
+    <section class="panel clinic-info-panel">
+      <h2>ℹ️ Clinic Information</h2>
       <div class="info-grid">
-        <div><strong>Name:</strong> ChudaMani Dental Clinic</div>
-        <div><strong>Contact:</strong> 8808382468</div>
-        <div><strong>Email:</strong> ChudamaniDental@gmail.com</div>
-        <div><strong>Working Hours:</strong> 9 AM – 7 PM</div>
-        <div><strong>Address:</strong>Baijnath Complex,Jal nigam Road Rauza Ghazipur</div>
+        <div class="info-item">
+          <label>Clinic Name</label>
+          <p>ChudaMani Dental Clinic</p>
+        </div>
+        <div class="info-item">
+          <label>Phone</label>
+          <p>8808382468</p>
+        </div>
+        <div class="info-item">
+          <label>Email</label>
+          <p>ChudamaniDental@gmail.com</p>
+        </div>
+        <div class="info-item">
+          <label>Working Hours</label>
+          <p>9 AM – 7 PM</p>
+        </div>
+        <div class="info-item full-width">
+          <label>Address</label>
+          <p>Baijnath Complex, Jal Nigam Road, Rauza Ghazipur</p>
+        </div>
       </div>
     </section>
 
     <!-- Doctors Table -->
-    <section class="panel">
-      <h2>Doctors</h2>
-      <table>
-        <tr>
-          <th>Name</th>
-          <th>Specialization</th>
-          <th>Experience</th>
-        </tr>
-        <tr>
-          <td>Dr. Amlendu Dwivedi</td>
-          <td>Orthodontist</td>
-          <td>10 Years</td>
-        </tr>
+    <section class="panel doctors-panel">
+      <div class="panel-header">
+        <h2>👨‍⚕️ Our Doctors</h2>
+        <a routerLink="/doctors" class="btn-secondary-link"><button class="btn-secondary">+ Add Doctor</button></a>
+      </div>
+      <table class="doctors-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Experience</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of doctors">
+            <td><strong>{{ d.name }}</strong></td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.experience }} Years</td>
+            <td><span class="status-badge active">Active</span></td>
+          </tr>
+          <tr *ngIf="doctors.length === 0">
+            <td colspan="4">No doctors added yet</td>
+          </tr>
+        </tbody>
       </table>
     </section>
 
-  </main>
   
-</div>
